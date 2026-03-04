@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+    {% if user.role == 'ADMIN' %}
+    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+        <h2 class="text-xl font-bold mb-4">Search Student Registry</h2>
+        <form method="GET" class="flex gap-2">
+            <input type="text" name="q" placeholder="Search name..." class="flex-1 border p-2 rounded">
+            <button class="bg-blue-600 text-white px-6 py-2 rounded">Search</button>
+        </form>
+        <div class="mt-4">
+            {% for profile in search_results %}
+            <div class="p-2 border-b">{{ profile.user.get_full_name }} - Grade {{ profile.grade_level }}</div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.role == 'STUDENT' or user.role == 'PARENT' %}
+    <div class="bg-white p-8 rounded-lg shadow-lg border-l-8 border-blue-500">
+        <h2 class="text-gray-500 uppercase text-xs font-bold">Current Academic Standing</h2>
+        <div class="text-5xl font-black text-blue-900 mt-2">{{ gpa }} <span class="text-sm text-gray-400">GPA</span></div>
+    </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduPython HSMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <nav class="bg-blue-800 p-4 text-white shadow-md flex justify-between">
+        <span class="text-xl font-bold">HSMS Portal</span>
+        <div class="space-x-4">
+            <span>{{ user.get_full_name }} ({{ user.role }})</span>
+            <a href="/admin" class="bg-blue-700 px-3 py-1 rounded">Admin</a>
+        </div>
+    </nav>
+    <div class="container mx-auto p-6">{% block content %}{% endblock %}</div>
+</body>
+</html>

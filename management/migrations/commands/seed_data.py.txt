@@ -1,0 +1,5 @@
+from django.core.management.base import BaseCommand
+from management.models import User, Student, Grade
+
+class Command(BaseCommand):
+help = 'Seeds the database with initial school data'
